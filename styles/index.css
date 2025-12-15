@@ -1,0 +1,1065 @@
+
+body {
+    background-image: url('../images/bgi.png');
+    background-size: 100% auto;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+#s-m-t-tooltip {
+  max-width:150px;
+  z-index:5;
+  margin:24px 14px 7px 12px;
+  padding:8px;
+  background:linear-gradient(0deg,#ffeb3b 0,#fff);
+  border:2px solid #ff69b4;
+  border-radius:10px;
+  box-shadow:0 0 7px #7bff00;
+  font-family:'MS Gothic';
+  color:#000;
+  font-size:small
+}
+
+.tooltiptext {
+  visibility: hidden;
+  width: 130px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+/* HEAVY REFERENCE https://www.youtube.com/watch?v=EiNiSFIPIQE&t=154s&pp=ygUIY3NzLmdyaWQ%3D  */
+/* (css grid tutorial) */
+
+.container {
+  position: relative;   /* or just leave it as default (static) */
+  margin: 5% auto;      /* replaces absolute + transform */
+  width: 70vw;          /* still proportional to viewport width */
+  height: 160vh; /* Fixed height instead of auto */        /* let grid rows define height */
+  
+  background-image: url(../images/cardboards/95.jpg);
+  background-size: cover;
+  border-radius: 20px;
+
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(18, 1fr);  /* sets a minimum height for all rows */
+  gap: 10px;
+  padding: 10px;
+}
+
+
+
+.welcome-to-my-island {
+  grid-row: 1/3;
+  grid-column: 1/4;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url(../images/cardboards/gridpaper.png);
+  background-size: 100% 120%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-to-my-island-text {
+  width: 100%;
+  height: 100%;
+  border: 3px dashed black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: black;
+  font-weight: bold;
+  font-size: 90;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  
+}
+
+
+
+.mebox{
+    grid-row: 1/5;
+    grid-column: 7/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.me {
+    border: 3px dashed whitesmoke; 
+    border-radius: 20px; 
+    background-image: url(../images/myself.gif);
+    background-size: cover;  
+    background-position: center;  
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    /* visibility: hidden; */
+}
+
+.last-change-made {
+  grid-row: 3 / 5;
+  grid-column: 1 / 3;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+
+  
+}
+
+.gif-in-question img{
+  border: 3px dashed white; 
+  border-radius: 20px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  width: 150px;
+}
+
+
+.last-listened {
+  grid-row: 3 / 5;
+  grid-column: 3 / 5;
+  border: 3px dashed white; 
+  border-radius: 20px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background-image: url('../images/cards/honors_spade-14.png');
+  background-size: contain;
+  background-repeat: no-repeat;  
+  background-position: center center; 
+  display: flex;              /* arrange items in a row */
+  flex-direction: row;        /* album left, text right */
+  align-items: center;        /* vertically center */
+  justify-content: flex-start; /* left-align everything */
+  padding: 1vh;
+  gap: 1vh;                   /* space between album and text */
+  font-size: small;
+  font-weight: bold;
+}
+
+.last-listened img {
+  width: 100px;               /* fixed size */
+  height: 100px;              /* square */
+  object-fit: cover;          /* fill the square nicely */
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  flex-shrink: 0; 
+  border: 2px dashed darkred;           /* prevent shrinking */
+
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;     /* stack text lines */
+  justify-content: center;
+  margin-left: 1vh;           /* spacing from image */
+  max-width: calc(100% - 110px); /* leave room for album art */
+  overflow-wrap: break-word;   /* wrap long text */
+  border: 2px dashed darkred; 
+  border-radius: 10px;
+  background-image: url('../images/cardboard.jpg');
+  background-size: contain;
+  padding: 1vh;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+.status {
+  grid-row: 3 / 5;
+  grid-column: 5 / 7;
+  border: 3px dashed darkred; 
+  border-radius: 20px;
+  background-image: url('../images/cards/honor_clubs.png');
+  background-size: contain;
+  background-repeat: no-repeat;  
+  background-position: center center; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  display: flex;
+  flex-direction: column;      /* stack children vertically */
+  align-items: center;         /* center horizontally */
+  justify-content: center;     /* center vertically */
+  text-align: center;
+}
+
+.status p#mood {
+  display: inline-block;       /* wrap content */
+  max-width: 90%;              /* don't overflow parent */
+  width: auto;                 /* flexible width */
+  border: 2px dashed white;
+  border-radius: 10px;
+  background-image: url('../images/cardboard.jpg');
+  background-size: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin: 0.5vh 0;             /* vertical spacing */
+  padding: 0.5vh 1vh;          /* inner padding */
+  font-weight: bold;
+  word-wrap: break-word;       /* wrap long text */
+  text-align: center;          /* center text inside box */
+}
+
+.status p#title {
+  display: inline-block;       /* background wraps text only */
+  background-image: url('../images/cardboards/59.png');  /* inner padding around text */
+  font-weight: bold;
+  font-size: 1.4em;
+  color: black;
+  background-size: 120% 120%; /* 120% width & height */
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+
+#statuscafe {
+  display: inline-block;       /* wrap content */
+  max-width: 90%;              /* don't overflow parent */
+  width: auto;                 /* flexible width */
+  border: 2px dashed white;
+  border-radius: 10px;
+  background-image: url('../images/cardboard.jpg');
+  background-size: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin: 0.5vh 0;             /* vertical spacing */
+  padding: 0.5vh 1vh;          /* inner padding */
+  font-weight: bold;
+  word-wrap: break-word; 
+  font-size: small;      /* wrap long text */
+  text-align: center;          /* center text inside box */
+}
+
+.updates{ 
+  grid-row: 11 / 15; grid-column: 7 / 9;
+  display: grid;
+  border: 3px dashed white;
+  border-radius: 20px;
+  place-items: center;
+  overflow-y: scroll;
+  background-size: cover;
+  padding: 2vh;
+  background-image: url('../images/cardboards/lined.jpg'); }
+
+.updates p{ 
+  display: inline-block;
+  background-image: url('../images/cardboards/59.png');
+  font-weight: bold; 
+  font-size: 1.3em;
+  color: black;
+  background-size: 120% 120%;
+  background-position: center; 
+  background-repeat: no-repeat; 
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); */
+  }
+
+
+.secretmarquee{
+  border: 2px dashed white; 
+  border-radius: 10px;
+  grid-row: 11 / 12;
+  grid-column: 1 / 3;
+
+  display: inline-block;     /* shrink to content */
+  width: fit-content;        /* adjust width to content */
+  height: fit-content;       /* adjust height to content */     /* optional: center it in the grid cell */
+}
+
+.infobox{
+  grid-row: 1 / 3;
+  grid-column: 4 / 7;
+  background-image: url('../images/cardboards/72.png');
+  border: 3px dashed white; 
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); 
+  background-size: cover;    /* half the container width, maintain aspect ratio */
+  background-repeat: no-repeat;  
+  background-position: center center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1  vh;
+  color: white;
+  font-weight: bold;
+  font-size: medium;}
+
+.navbar{
+    background-image: url('../images/cards/queen_hearts2.png');
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    justify-content: center;  
+    align-items: center;
+
+    grid-row: 5 / 11;
+    grid-column: 1 / 3;
+    /* border */
+    border: 3px dashed white; 
+    border-radius: 50px; 
+
+    /* grid properties */
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(9, 1fr);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+}
+
+.navbar-item {
+    grid-row: span 1;
+    grid-column: span 1;
+    display: flex;
+    height: 100%; 
+    width: 100%;  
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    justify-content: center;  
+    align-items: center;      
+
+    color: black;
+    text-align: center;
+    font-weight: bold;
+    font-size: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    
+}
+.iframebox{
+    grid-row: 5/18;
+    grid-column: 3/7;
+    
+}
+
+iframe{
+  width: 100%;
+  height: 100%;
+  border: 3px dashed white; 
+  border-radius: 50px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  justify-content: flex-start; 
+}
+
+
+
+#title{
+    background-image: url(../images/navbar/gotoblack.png);
+    background-size: contain;
+}
+
+#about{
+    background-image: url(../images/cardboards/52.png);
+}
+
+#portfolio{
+    background-image: url(../images/cardboards/58.png);
+}
+
+#music-link{
+    background-image: url(../images/cardboards/59.png);
+}
+
+#gallery{
+    background-image: url(../images/cardboards/61.png);
+}
+
+#scrapbook{
+    background-image: url(../images/cardboards/62.png);
+}
+
+#shelf{
+    background-image: url(../images/cardboards/63.png);
+}
+
+#guestbook{
+    background-image: url(../images/cardboards/64.png);
+}
+
+#resources{
+    background-image: url(../images/cardboards/67.png);
+}
+
+#blog{
+    background-image: url(../images/cardboards/72.png);
+}
+
+#cv{
+    background-image: url(../images/cardboards/78.png);
+}
+
+#draw{
+    background-image: url(../images/cardboards/61.png);
+}
+
+
+
+
+.ballet-box{
+
+  grid-row: 12/16;
+  grid-column: 1/3;
+
+  /* border */
+  border: 3px dashed white; 
+  border-radius: 20px; 
+  background-image: url(../images/cygnets.gif);
+  background-size: cover;
+  display: flex;
+
+  width: 100%;
+  height: 100%;
+
+  justify-content: center;  
+  align-items: center;  
+  text-align: center;  
+
+  color: white;
+  font-size: medium;
+  cursor: pointer;
+}
+
+
+
+/* CSS FOR PORTFOLIO */
+
+#portfolio-body{
+  background-image: url(../images/cardboards/blue-plastic.jpg);
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+#portfolio-text-1{
+  background-image: url(../images/cardboards/12.png);
+}
+
+#portfolio-text-2{
+  background-image: url(../images/cardboards/10.png);
+}
+
+.folio-img{
+  width: 35%;
+  height:auto;
+}
+
+
+
+.music-player-box {
+    grid-row: 5/ 11;         /* align with your iframe vertically */
+    grid-column: 7 / 9;       /* adjust width of player in grid */
+    border: 3px dashed black; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 20px; /* optional translucent bg */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../images/cards/KH.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;      
+    
+    height: 90%;             /* let it fill its grid rows */
+    max-height: 80vh;         /* cap height relative to viewport */
+    min-height: 300px;        /* optional minimum height */
+    overflow: hidden;/* clip anything outside */
+}
+
+
+/* Container for the music player */
+#music {
+    width: 100%;      /* card width */
+    height: 100%;     /* 5:7 ratio for playing card */
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    padding: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Album cover */
+#album {
+    width: 40%;
+    border: 1px solid white;
+    margin-left: 5px;
+}
+
+/* Screen wrapper */
+
+
+/* Screens inside (playlist / current song) */
+.screen {
+    height: 100%;
+    overflow: auto;
+    flex-shrink: 0;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+              /* screen wrapper */
+#screen {
+  position: relative;
+  background: var(--screen);
+  text-align: left;
+  background: rgba(255,255,255,0.8); /* semi-transparent screen */
+  margin: auto;
+  width: 100%;
+  height: 63%;
+  border: 20px solid var(--sb);
+  box-shadow: inset 0px 0px 10px var(--sbs);
+  border-top-width: 30px;
+  border-bottom-width: 30px;
+  font-size: 10px;
+  overflow: hidden;
+  color: var(--sc);
+  scrollbar-color: var(--scc) transparent;
+}
+
+/* screen class (for playlist and currently playing song)*/
+.screen {
+  position: relative;
+  overflow: auto;
+  height: 83.4%;
+}
+
+/* Playlist buttons */
+#playlist{
+height: 100%; 
+overflow-y: auto;
+flex-direction: column;
+}
+
+#playlist button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 2px 4px;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    color: black;
+}
+#playlist button img {
+    width: 30px;
+    height: 40px; 
+    margin-right: 4px;
+    border: 1px solid transparent;
+}
+#playlist button:hover {
+    cursor: pointer;
+    background: linear-gradient(360deg, #ffe066 0%, #ffd700 91%);
+    color: black;
+}
+
+/* Controls */
+#controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 5px;
+    height: 35%; /* smaller percentage of card height */
+    width: 65%;  /* leave some padding on sides */
+    border-radius: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    ; 
+}
+
+/* Control buttons */
+#controls button {
+    background-image: url(../images/cardboards/52.png);
+    font-family: "Symbols Nerd Font", Arial, sans-serif;
+    font-size: 13px;
+    background-color: transparent;  /* key line */
+    background-size: cover;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    -webkit-text-stroke: px black; /* stroke thickness + color */
+    cursor: pointer;
+}
+
+/* Disabled buttons */
+#controls button.down {
+    cursor: not-allowed;
+}
+
+/* Specific buttons (playlist / current song) */
+#playlist-btn, #current-song-btn {
+    font-size: 10px; 
+    color: black;
+    border: 1px solid #d5d5d5;
+    border-radius: 50%;
+}
+
+/* Play/pause button */
+#play-pause {
+    font-size: 14px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    color: white;
+}
+
+/* Top and bottom bars */
+#top-bar {
+    background: #8c140b;
+    color: white;
+    width: 100%;
+    text-align: center;
+    font-size: 9px;
+    padding: 2px 0;
+    flex: 0 0 16px;   /* fixed height */
+
+}
+
+#bottom-bar {
+    background-image: url('../images/cardboard.jpg');
+    margin-top: 1.4vh; /* or 6px if you want more gap */
+    width: 100%;
+    font-size: 9px;
+    line-height: 0px;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 0 0 16px;   /* fixed height */
+
+}
+
+/* Song progress slider */
+.track-progress {
+    width: 70%;
+    height: 4px;
+    cursor: pointer;
+    background: linear-gradient(90deg, orange 0%, red 100%);
+}
+
+/* Slider thumbs */
+.track-progress::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 4px;
+    width: 2px;
+    background: #a9d0ff;
+    cursor: pointer;
+    border-radius: 0;
+}
+.track-progress::-moz-range-thumb {
+    height: 2.6px;
+    width: 2px;
+    background: #a9d0ff;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+/* Nerd Font */
+@font-face {
+    font-family: "Symbols Nerd Font";
+    src: url("../fonts/ArimoNerdFont-Bold.ttf");
+}
+.icon, #playing-status, #battery {
+    font-family: "Symbols Nerd Font" !important;
+}
+
+
+/* Target screens smaller than 768px (typical tablet/phone breakpoint) */
+
+    /* Add this at the end of your existing CSS file */
+
+/* ============================================
+   MOBILE OPTIMIZATION - MEDIA QUERIES
+   ============================================ */
+
+/* Tablets and smaller (below 1024px) */
+@media screen and (max-width: 1024px) {
+  .container {
+    width: 90vw;
+    height: auto; /* Let content determine height */
+    grid-template-columns: repeat(4, 1fr); /* Reduce to 4 columns */
+    gap: 8px;
+    padding: 8px;
+  }
+
+  /* Adjust grid items for tablet */
+  .welcome-to-my-island {
+    grid-row: 1/3;
+    grid-column: 1/3;
+  }
+
+  .infobox {
+    grid-row: 1/3;
+    grid-column: 3/5;
+  }
+
+  .mebox {
+    grid-row: 3/6;
+    grid-column: 3/5;
+  }
+
+  .last-change-made {
+    grid-row: 3/5;
+    grid-column: 1/2;
+  }
+
+  .last-listened {
+    grid-row: 3/5;
+    grid-column: 2/3;
+    font-size: 0.7em;
+  }
+
+  .status {
+    grid-row: 5/7;
+    grid-column: 1/3;
+  }
+
+  .navbar {
+    grid-row: 7/13;
+    grid-column: 1/3;
+  }
+
+  .music-player-box {
+    grid-row: 7/13;
+    grid-column: 3/5;
+  }
+
+  .iframebox {
+    grid-row: 13/23;
+    grid-column: 1/5;
+  }
+
+  .secretmarquee {
+    grid-row: 23/24;
+    grid-column: 1/3;
+  }
+
+  .ballet-box {
+    grid-row: 23/26;
+    grid-column: 3/5;
+  }
+
+  .updates {
+    grid-row: 24/28;
+    grid-column: 1/3;
+  }
+}
+
+/* Mobile phones (below 768px) */
+@media screen and (max-width: 768px) {
+  body {
+    background-size: cover; /* Make background adapt better */
+  }
+
+  .container {
+    width: 95vw;
+    height: auto;
+    margin: 2% auto;
+    grid-template-columns: 1fr; /* Single column layout! */
+    grid-template-rows: auto; /* Let rows size automatically */
+    gap: 10px;
+    padding: 10px;
+  }
+
+  /* Stack everything vertically in order */
+  .welcome-to-my-island {
+    grid-row: auto;
+    grid-column: 1;
+    height: 15vh;
+    font-size: 1.2em;
+  }
+
+  .welcome-to-my-island-text {
+    font-size: 1em;
+  }
+
+  .infobox {
+    grid-row: auto;
+    grid-column: 1;
+    height: 15vh;
+    font-size: 0.9em;
+    padding: 1vh;
+  }
+
+  .mebox {
+    grid-row: auto;
+    grid-column: 1;
+    height: 40vh;
+  }
+
+  .last-change-made {
+    grid-row: auto;
+    grid-column: 1;
+    height: 20vh;
+  }
+
+  .last-listened {
+    grid-row: auto;
+    grid-column: 1;
+    height: auto;
+    min-height: 15vh;
+    flex-direction: column; /* Stack album and info vertically */
+    padding: 2vh;
+    font-size: 0.85em;
+  }
+
+  .last-listened img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1vh;
+  }
+
+  .song-info {
+    margin-left: 0;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .status {
+    grid-row: auto;
+    grid-column: 1;
+    height: auto;
+    min-height: 15vh;
+    padding: 2vh;
+  }
+
+  .status p#title {
+    font-size: 1.2em;
+  }
+
+  .status p#mood {
+    font-size: 0.9em;
+    max-width: 95%;
+  }
+
+  .navbar {
+    grid-row: auto;
+    grid-column: 1;
+    height: auto;
+    border-radius: 20px;
+    grid-template-rows: repeat(9, 6vh); /* Fixed height for each nav item */
+  }
+
+  .navbar-item {
+    font-size: 18px; /* Slightly smaller but still readable */
+  }
+
+  .music-player-box {
+    grid-row: auto;
+    grid-column: 1;
+    height: 70vh;
+    max-height: none;
+    min-height: 500px;
+  }
+
+  /* Music player internal adjustments */
+  #music {
+    padding: 8px;
+  }
+
+  #screen {
+    height: 55%;
+    font-size: 11px; /* Increase from 10px */
+    border-width: 15px;
+    border-top-width: 20px;
+    border-bottom-width: 20px;
+  }
+
+  #album {
+    width: 50%;
+  }
+
+  #playlist button {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  #playlist button img {
+    width: 35px;
+    height: 45px;
+  }
+
+  #controls {
+    height: 30%;
+    width: 80%;
+    gap: 4px;
+  }
+
+  #controls button {
+    font-size: 16px; /* Bigger touch targets */
+  }
+
+  #play-pause {
+    font-size: 18px;
+  }
+
+  #top-bar {
+    font-size: 10px;
+  }
+
+  #bottom-bar {
+    font-size: 10px;
+    margin-top: 1vh;
+  }
+
+  .track-progress {
+    width: 60%;
+    height: 6px; /* Easier to tap */
+  }
+
+  .track-progress::-webkit-slider-thumb {
+    height: 6px;
+    width: 3px;
+  }
+
+  .track-progress::-moz-range-thumb {
+    height: 6px;
+    width: 3px;
+  }
+
+  /* Iframe - give it plenty of space */
+  .iframebox {
+    grid-row: auto;
+    grid-column: 1;
+    height: 80vh;
+    min-height: 600px;
+  }
+
+  iframe {
+    border-radius: 20px;
+  }
+
+  .secretmarquee {
+    grid-row: auto;
+    grid-column: 1;
+    height: auto;
+    min-height: 8vh;
+    width: 100%;
+  }
+
+  .ballet-box {
+    grid-row: auto;
+    grid-column: 1;
+    height: 25vh;
+    font-size: 1em;
+  }
+
+  .updates {
+    grid-row: auto;
+    grid-column: 1;
+    height: auto;
+    min-height: 30vh;
+    max-height: 50vh;
+  }
+
+  .updates p {
+    font-size: 1.1em;
+  }
+
+  /* Portfolio page mobile adjustments */
+  .folio-img {
+    width: 90%;
+    height: auto;
+  }
+}
+
+/* Extra small phones (below 480px) */
+@media screen and (max-width: 480px) {
+  .container {
+    width: 98vw;
+    margin: 1% auto;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .welcome-to-my-island {
+    height: 12vh;
+    font-size: 1em;
+  }
+
+  .navbar-item {
+    font-size: 16px;
+  }
+
+  .music-player-box {
+    min-height: 450px;
+    height: 65vh;
+  }
+
+  #screen {
+    font-size: 10px;
+  }
+
+  #controls {
+    width: 85%;
+  }
+
+  #controls button {
+    font-size: 14px;
+  }
+
+  .iframebox {
+    height: 70vh;
+    min-height: 500px;
+  }
+
+  .last-listened {
+    font-size: 0.75em;
+  }
+
+  .last-listened img {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Landscape orientation adjustments for phones */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .container {
+    height: auto;
+  }
+
+  .mebox {
+    height: 50vh;
+  }
+
+  .music-player-box {
+    height: 90vh;
+  }
+
+  .iframebox {
+    height: 100vh;
+  }
+
+  .navbar {
+    grid-template-rows: repeat(9, 8vh);
+  }
+}
+
+/* Fix for iframe content - add this to your iframe pages if they also use grid */
+@media screen and (max-width: 768px) {
+  /* If your iframe pages use similar grid structures, 
+     they should also switch to single-column layouts */
+  .iframe-container {
+    grid-template-columns: 1fr !important;
+  }
+}

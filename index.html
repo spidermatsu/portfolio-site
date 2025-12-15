@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HALEEMA</title>
+  <link rel="icon" type="image/png" href="./images/Love.png">
+  <link rel="stylesheet" href="./styles/index.css">
+  <link rel="stylesheet" href="./styles/hover.css">
+  <link rel="stylesheet" href="./styles/music.css">
+</head>
+<body>
+  <!-- the cardboard box -->
+  <div class="container">
+
+    <!-- top row welcome card -->
+    <div class="welcome-to-my-island hvr-rotate">
+      <div class="welcome-to-my-island-text">
+        <h1>Welcome to my Island®</h1>
+      </div>
+    </div>
+
+    <!-- content 1 -->
+    <div class="mebox">
+      <div class="me hvr-bob"></div>
+    </div>
+
+    <div class="last-change-made" title="I’m the mujahedeen
+And I’m making a scene
+Now you understand what the boom boom means
+It’s like Tupac said
+When i die im not dead 
+We are the martyrs
+You’re just smashes tomatoes" id="">
+      <div class="gif-in-question">
+        <img src="./images/love-relationships.gif">
+      </div>
+    </div>
+
+    <div class="status hvr-rotate">
+      <p id="mood">
+        I'm feeling
+        <a href="https://www.imood.com/users/peegirlpeegirl">
+          <img src="https://moods.imood.com/display/uname-peegirlpeegirl/trans-1/imood.gif"
+               alt="The current mood of peegirlpeegirl at www.imood.com"
+               border="0">
+        </a>
+      </p>
+      <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div></div><script src="https://status.cafe/current-status.js?name=haleema" defer></script>
+    </div>
+
+    <div class="infobox hvr-rotate">
+      <p>Welcome to my webpage. I'm here to play create and share and put up my creations, primarily music. Best viewed on desktop.</p>
+<!-- FC2 Counter  Starts here -->
+<script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=40571277&main=1"></script><noscript><img src="//counter1.fc2.com/counter_img.php?id=40571277&main=1" /></noscript>
+<!-- FC2 Counter  Ends here -->
+    </div> 
+
+<div class="last-listened" id="last-listened">
+  <img src="" id="album-art" class="album-art" alt="Album art" style="display:block;">
+  <div class="song-info" id="song-info"></div>
+</div>
+
+    <div class="navbar">
+      <div class="navbar-item hvr-rotate" id="title"></div>
+      <div class="navbar-item button hvr-grow-rotate" id="about" onclick="loadPage('about.html')">About</div>
+      <div class="navbar-item button hvr-grow-rotate" id="music-link" onclick="loadPage('music.html')">Music</div>
+      <div class="navbar-item button hvr-grow-rotate" id="blog" onclick="loadPage('blog/index.html')">Blog</div>
+      <div class="navbar-item button hvr-grow-rotate" id="portfolio" onclick="loadPage('construction.html')">Portfolio Other</div>
+      <div class="navbar-item button hvr-grow-rotate" id="guestbook" onclick="loadPage('https://users2.smartgb.com/g/g.php?a=s&i=g26-40102-3b')">Guestbook</div>
+      <div class="navbar-item button hvr-grow-rotate" id="resources" onclick="loadPage('resources.html')">Resources</div>
+      <div class="navbar-item button hvr-grow-rotate" id="shelf" onclick="loadPage('shelf.html')">Shelf</div>
+      <div class="navbar-item button hvr-grow-rotate" id="scrapbook" onclick="loadPage('scrapbook.html')">Scrapbook</div>
+    </div>
+
+    <!-- big box iframe for displaying my other pages -->
+    <div class="iframebox">
+      <iframe id="myIframe"
+              src="about.html"
+              frameborder="0"
+              title="displays whats selected from the navbar"></iframe>
+    </div>
+
+    <!-- music player -->
+    <div class="music-player-box">
+      <div id="music">
+        <div id="screen">
+          <!-- top bar info -->
+          <div id="top-bar">
+            <span id="current-screen">Music</span>
+          </div>
+
+          <!-- playlist screen -->
+          <div id="playlist" class="screen"></div>
+
+          <!-- song currently playing screen -->
+          <div id="current-song" class="screen">
+            <p class="info"><span class="icon">󰝚</span> <span id="song">song</span></p>
+            <img id="album" alt="album cover" />
+            <p id="now-playing">1/?</p>
+            <hr />
+            <p class="info"><span class="icon"></span> <span id="artist">artist</span></p>
+            <p class="info"><span class="icon"></span> <span id="album-title">album title</span></p>
+            <p class="info"><span class="icon">󰌳</span> <span id="genre">genre</span></p>
+            <p class="info"><span class="icon"></span> <span id="year">year</span></p>
+            <p class="info"><span class="icon">󱦟</span> <span id="time">time</span></p>
+          </div>
+
+          <!-- bottom bar -->
+          <div id="bottom-bar">
+            <input type="range"
+                   min="1"
+                   max="100"
+                   value="0"
+                   class="track-progress"
+                   onchange="seekTo()" />
+            <span id="playing-status"></span>
+            <span id="current-time">00:00</span>
+            <div id="current">
+              <span id="current-song-emoji"></span>
+              <span id="current-song-playing">current song playing</span>
+            </div>
+            <span id="battery"></span>
+          </div>
+        </div>
+
+        <!-- grid controls -->
+        <div id="controls">
+          <button title="playlist screen" id="playlist-btn" onclick="showPlaylist()">menu</button>
+          <button class="up" title="search current song on youtube" onclick="youtubeSearch()"></button>
+          <button title="currently playing song screen" id="current-song-btn" onclick="showCurrentSong()">music</button>
+
+          <button title="previous track" onclick="prevTrack()" id="left"></button>
+          <button onclick="playpauseTrack()" id="play-pause">󰐎</button>
+          <button title="next track" onclick="nextTrack()" class="right"></button>
+
+          <span class="space"></span>
+          <button class="down"></button>
+          <span class="space"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- marquee -->
+    <div class="secretmarquee">
+      <marquee>
+        <img src="./images/blinkies/a19.gif">
+        <img src="./images/blinkies/40.gif">
+        <img src="./images/blinkies/a31.gif">
+        <img src="./images/blinkies/a81.gif">
+        <img src="./images/blinkies/b24.gif">
+        <img src="./images/blinkies/b31.gif">
+        <img src="./images/blinkies/b6.gif">
+        <img src="./images/blinkies/c25.gif">
+        <img src="./images/blinkies/c49.gif">
+        <img src="./images/blinkies/c9.gif">
+        <img src="./images/blinkies/d79.gif">
+        <img src="./images/blinkies/e121.gif">
+        <img src="./images/blinkies/v89.gif">
+        <img src="./images/blinkies/q18.gif">
+        <img src="./images/blinkies/x30.gif">
+        <img src="./images/blinkies/y48.gif">
+        <img src="./images/blinkies/55.gif">
+      </marquee>
+    </div>
+
+    <!-- updates -->
+    <div class="updates">
+      <p>Site updates & to do</p>
+      <div id="updatecontainer"></div>
+    </div>
+  <div class="ballet-box" id="ballet-box"></div>
+
+  <div id="s-m-t-toolip"nmm></div>
+  </div>
+
+
+
+
+  
+
+  <!-- scripts -->
+  <script src="scripts/jquery.style-my-tooltips.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="scripts/script.js"></script>
+  <script>
+(function ($) {
+	$(document).ready(function () {
+		$("[title]").style_my_tooltips({
+			tip_follows_cursor: true,
+			tip_delay_time: 10,
+			tip_fade_speed: 10,
+			attribute: "title"
+		});
+	});
+})(jQuery);
+</script>
+  <script src="scripts/updates.js"></script>
+  <script src="scripts/music.js"></script>
+  <script src="scripts/lastfm.js"></script>
+
+
+
+</body>
+</html>

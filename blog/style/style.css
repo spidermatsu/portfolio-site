@@ -1,0 +1,163 @@
+/* === GLOBAL STYLES === */
+
+body, p, span, li, h1, h2, h3, h4, h5, h6, a, div {
+    color: black !important;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    
+    background-image: url('../../images/cardboard.jpg');
+    background-position: top center;
+    background-size: contain;            /* fill the viewport nicely */
+    background-attachment: fixed;      /* stays fixed while scrolling */
+    font-size: 18px;
+    margin: 0;
+    color: #151515;
+    line-height: 1.6em;
+}
+
+p {
+    margin-bottom: 1em;
+    color: #151515
+}
+
+hr {
+    border: 2px dashed #c7b591;
+    border-width: 2px 0 0 0;
+    color: #151515
+}
+
+/* IMAGE STYLING */
+img {
+    max-width: 100%;
+    height: auto;
+    margin: 0.5em 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.left {
+    float: left;
+    margin-right: 1em;
+}
+.right {
+    float: right;
+    margin-left: 1em;
+}
+.center {
+    display: block;
+    margin: 0 auto;
+    text-align: center;
+}
+
+@media only screen and (min-width: 600px) {
+    .small {
+        max-width: 60%;
+    }
+}
+
+.caption {
+    margin-top: 0;
+    font-size: 0.9em;
+    font-style: italic;
+}
+
+/* LINKS */
+a {
+    color: #34436f;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+a:hover {
+    background-color: #fff6e6;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #34436f;
+    margin: 0.5em 0;
+}
+
+/* === CONTAINER === */
+#container {
+    margin: 3em auto;
+    width: 90%;
+    max-width: 700px;
+    background-image: url('../../images/cardboards/lined.jpg');
+    background-size: 100% auto;
+    /* background-size: contain; */
+    background-repeat: repeat-y;
+    border: 3px dashed black
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    color: #151515;
+}
+
+#content {
+    padding: 10px 5% 20px 5%;
+}
+
+/* === HEADER === */
+#header {
+    background-size: cover;
+    background-position: center;
+    padding: 1em 5%;
+    border-bottom: 4px dashed black;
+    text-align: center;
+}
+
+#header ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#header li {
+    display: inline-block;
+    margin: 0.2em 1.5em 0.2em 0;
+    font-size: 1.2em;
+}
+
+#header li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.2s, text-decoration 0.2s;
+}
+
+#header li a:hover {
+    text-decoration: underline;
+}
+
+/* === POST LISTS === */
+#postlistdiv ul,
+#recentpostlistdiv ul {
+    font-size: 1.2em;
+    padding: 0;
+    list-style: none;
+}
+
+.moreposts {
+    font-size: 0.85em;
+    margin-top: 0.3em;
+}
+
+/* === NEXT/PREV LINKS === */
+#nextprev {
+    text-align: center;
+    margin-top: 1.5em;
+}
+
+/* === COMMENTS / DISQUS === */
+#disqus_thread {
+    margin-top: 1.6em;
+}
+
+/* === FOOTER === */
+#footer {
+    font-size: 0.8em;
+    padding: 1em 5%;
+    text-align: center;
+}

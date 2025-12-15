@@ -1,0 +1,27 @@
+/* css 4 resources */
+body{
+    background-image: url('../images/cardboards/lined.jpg');
+    background-size: cover;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    text-align: center;
+    font-size: larger;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    justify-items: center;
+    align-content: center;
+}
+ 
+h1{
+    color: black;
+    background-image: url('../images/cardboard.jpg'); /* big card background */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 3px dashed firebrick;
+    border-radius: 15px;
+    display: inline-block;  
+}
