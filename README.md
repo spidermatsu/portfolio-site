@@ -12,4 +12,4 @@ https://sabrin.party
 
 MY BLOG FOLDER:
 My blog is a Zonelets starter blog with slight edits that i took from my old website. I'm not claiming it as my own
-Please see https://zonelets.net/
+Please see https://zonelets.net/# portfolio-site
