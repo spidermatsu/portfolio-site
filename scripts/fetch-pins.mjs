@@ -9,6 +9,13 @@
 //   PINTEREST_BOARD_ID
 //
 // Requires Node 18+ (built-in fetch). No npm dependencies.
+//
+// ⚠️ PINTEREST_REFRESH_TOKEN EXPIRES AFTER 1 YEAR. When that happens this
+// job starts failing on the "Refreshing Pinterest access token..." step.
+// Fix: redo the one-time OAuth authorization (see the walkthrough in the
+// project chat / README) to mint a new refresh token, then update the
+// PINTEREST_REFRESH_TOKEN repo secret. Access tokens themselves only last
+// 30 days, which is why this script refreshes one on every run.
 
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
