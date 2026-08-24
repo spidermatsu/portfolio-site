@@ -1,0 +1,47 @@
+name: Update scrapbook from Pinterest
+
+on:
+  schedule:
+    # 09:00 UTC daily — edit the cron to taste (crontab.guru helps).
+    - cron: "0 9 * * *"
+  workflow_dispatch: {} # adds a manual "Run workflow" button in the Actions tab
+
+jobs:
+  update-scrapbook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch pins from Pinterest
+        env:
+          PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+          PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+        run: node scripts/fetch-pins.mjs
+
+      - name: Commit updated scrapbook-data.json
+        run: |
+          git config user.name "scrapbook-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- scrapbook-data.json; then
+            echo "No pin changes, skipping commit."
+          else
+            git add scrapbook-data.json
+            git commit -m "Update scrapbook from Pinterest"
+            git push
+          fi
+
+      - name: Deploy scrapbook-data.json to Neocities
+        env:
+          NEOCITIES_API_KEY: ${{ secrets.NEOCITIES_API_KEY }}
+        run: |
+          curl -sf -H "Authorization: Bearer $NEOCITIES_API_KEY" \
+            -F "scrapbook-data.json=@scrapbook-data.json" \
+            https://neocities.org/api/upload

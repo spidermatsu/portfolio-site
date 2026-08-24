@@ -1,10 +1,15 @@
+@font-face {
+    font-family: "Arial Narrow";
+    src: url("../fonts/Arial_Narrow.ttf");
+}
+
 /* CSS FOR ABOUT */
 
 body {
     background-image: url('../images/cardboards/indian-fabric.jpg');
     background-size: cover;
     background-attachment: fixed;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
     min-height: 100vh;
@@ -99,7 +104,7 @@ body {
     grid-column: 2 / 3;
     border: 5px dashed white;
     border-radius: 10px;
-    background-image: url('../images/swans.png');
+    background-image: url('../images/maw.jpeg');
     background-size: cover;
     background-position: center;
     cursor: pointer;

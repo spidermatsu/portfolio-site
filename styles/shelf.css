@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Arial Narrow";
+    src: url("../fonts/Arial_Narrow.ttf");
+}
+
 body {
   background-image: url("../images/cardboards/afghan-fabric.jpg");
   background-repeat: no-repeat;
@@ -32,7 +37,7 @@ border: 0.2rem dashed white;
 
 p {
   color: rgb(205, 41, 0);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
   font-weight: bold;
   margin: 0;
 }
@@ -50,7 +55,7 @@ p {
   background-size: cover;
   background-repeat: no-repeat;
   font-weight: bold;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
   aspect-ratio: 1 / 1.6;  /* stays perfectly square */
   border: 0.3rem dashed black;
   border-radius: 1rem;

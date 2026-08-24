@@ -1,8 +1,13 @@
+@font-face {
+    font-family: "Arial Narrow";
+    src: url("../fonts/Arial_Narrow.ttf");
+}
+
 /* css 4 resources */
 body{
     background-image: url('../images/cardboards/lined.jpg');
     background-size: cover;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
     color: white;
     text-align: center;
     font-size: larger;

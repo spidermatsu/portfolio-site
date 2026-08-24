@@ -35,12 +35,8 @@ function createMusicCard(entry) {
   }
 
   // optional audio
-  let audioHTML = "";
-  if (entry["Catbox link"] && entry["Catbox link"].includes(".mp3")) {
-    audioHTML = `<audio controls src="${entry["Catbox link"]}"></audio>`;
-  } else if (entry["Catbox link"]) {
-    audioHTML = `<a href="${entry["Catbox link"]}" target="_blank">Listen / Download</a>`;
-  }
+  let audioHTML = `<audio controls src="${entry["Catbox link"]}"></audio>`;
+
 
   // build card inner HTML
   wrapper.innerHTML = `

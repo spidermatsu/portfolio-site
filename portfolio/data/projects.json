@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Convo Arm",
+    "slug": "convo-arm",
+    "year": 2025,
+    "category": "Robotics",
+    "tags": ["AI", "Speech", "Physical Computing"],
+    "tools": ["Python", "Whisper", "Arduino"],
+    "summary": "A robotic arm that listens to speech and responds with expressive gestures.",
+    "thumbnail": "images/thumbnails/convo-arm.webp",
+    "featured": true,
+    "status": "Completed"
+  },
+  {
+    "title": "Big Brother Facial Recognition Analyzer",
+    "slug": "big-brother",
+    "year": 2025,
+    "category": "Installation",
+    "tags": ["AI", "Surveillance", "Interactive Art"],
+    "tools": ["Python", "OpenCV", "Blender"],
+    "summary": "An installation exploring bias and surveillance through live facial analysis.",
+    "thumbnail": "images/thumbnails/big-brother.webp",
+    "featured": true,
+    "status": "Completed"
+  }
+]

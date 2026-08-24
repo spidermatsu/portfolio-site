@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haleema Tanveer</title>
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+ 
+
+
+
+  <div id="scene-container"></div>
+
+<div id="projects">
+  <input class="search" placeholder="Search projects">
+  <button class="sort" data-sort="title">Sort by title</button>
+  <button class="sort" data-sort="year">Sort by year</button>
+
+  <div class="list" id="project-list"></div>
+</div>
+
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.179.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.179.1/examples/jsm/"
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/list.js@2.3.1/dist/list.min.js"></script>
+  <script type="module" src="./js/portfolio.js"></script>
+
+</body>
+</html>
